@@ -1,65 +1,48 @@
 /* ============================================================
-   BRAMANA — Service Worker
-   Estrategia: Cache-First para assets estáticos;
-   Network-Fallback (con caché dinámica) para API/Firestore.
+   BRAMANA — Service Worker v2 (Arquitectura Single-File)
+   Estrategia: Cache-First para index.html y SVGs;
+   Network-Fallback con caché dinámica para Firebase/APIs;
+   Background Sync con IndexedDB nativo.
    ============================================================ */
 
-const CACHE_NAME = 'bramana-v1';
-const STATIC_CACHE = 'bramana-static-v1';
-const DYNAMIC_CACHE = 'bramana-dynamic-v1';
+const STATIC_CACHE = 'bramana-static-v2';
+const DYNAMIC_CACHE = 'bramana-dynamic-v2';
 
-// Assets críticos para Cache-First (offline instantáneo)
+// Solo archivos reales de tu estructura single-file
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/css/variables.css',
-  '/css/reset.css',
-  '/css/typography.css',
-  '/css/layout.css',
-  '/css/components.css',
-  '/css/screens.css',
-  '/css/animations.css',
-  '/js/core/app.js',
-  '/js/core/router.js',
-  '/js/core/store.js',
-  '/js/core/auth.js',
-  '/js/core/pin.js',
-  '/js/core/storage.js',
-  '/js/core/sync.js',
-  '/js/ui/michi.js',
-  '/js/ui/keypad.js',
-  '/js/ui/navigator.js',
-  '/js/ui/animations.js',
-  '/js/ui/counters.js',
-  '/js/ui/skeletons.js',
-  '/js/services/firebaseAuth.js',
-  '/js/services/firestore.js',
-  '/js/services/crypto.js',
-  '/js/utils/format.js',
-  '/js/utils/validators.js',
-  '/js/utils/events.js',
-  '/assets/icons/favicon.svg'
+  './',
+  './index.html',
+  './manifest.json',
+  './assets/bramana-hero.svg',
+  './assets/bramana-cards.svg',
+  './assets/bramana-analytics.svg',
+  './assets/bramana-michi-states.svg',
+  './assets/bramana-architecture.svg'
 ];
 
-// Instalación: cachear assets estáticos
+// Instalación resiliente
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+    caches.open(STATIC_CACHE).then(async (cache) => {
+      await Promise.allSettled(
+        STATIC_ASSETS.map((url) =>
+          cache.add(url).catch((err) => console.warn('[SW] Recurso omitido:', url, err))
+        )
+      );
     }).then(() => self.skipWaiting())
   );
 });
 
-// Activación: limpiar caches anteriores
+// Activación: eliminar cachés viejas
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== STATIC_CACHE && key !== DYNAMIC_CACHE)
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== STATIC_CACHE && key !== DYNAMIC_CACHE)
           .map((key) => caches.delete(key))
-      );
-    }).then(() => self.clients.claim())
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -68,54 +51,60 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Estrategia 1: Cache-First para assets estáticos del mismo origen
-  if (url.origin === self.location.origin && STATIC_ASSETS.includes(url.pathname)) {
+  if (!url.protocol.startsWith('http')) return;
+
+  // Estrategia 1: Cache-First para index.html, manifest y assets locales
+  if (url.origin === self.location.origin && request.method === 'GET') {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
-        return fetch(request).then((response) => {
-          const clone = response.clone();
-          caches.open(STATIC_CACHE).then((cache) => cache.put(request, clone));
-          return response;
-        });
+        return fetch(request)
+          .then((response) => {
+            if (response && response.status === 200) {
+              const clone = response.clone();
+              caches.open(STATIC_CACHE).then((cache) => cache.put(request, clone));
+            }
+            return response;
+          })
+          .catch(() => {
+            if (request.mode === 'navigate') {
+              return caches.match('./index.html');
+            }
+            return new Response('Sin conexion', { status: 503 });
+          });
       })
     );
     return;
   }
 
-  // Estrategia 2: Network-Fallback con caché dinámica para peticiones de API/Firestore
+  // Estrategia 2: Network-Fallback para peticiones externas (Firebase / CDNs)
   if (request.method === 'GET') {
     event.respondWith(
-      fetch(request).then((response) => {
-        const clone = response.clone();
-        caches.open(DYNAMIC_CACHE).then((cache) => cache.put(request, clone));
-        return response;
-      }).catch(() => {
-        return caches.match(request).then((cached) => {
-          if (cached) return cached;
-          // Respuesta offline genérica para navegación
-          if (request.mode === 'navigate') {
-            return caches.match('/index.html');
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(DYNAMIC_CACHE).then((cache) => cache.put(request, clone));
           }
-          return new Response('Sin conexión', { status: 503, statusText: 'Sin conexión' });
-        });
-      })
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }
 
-  // Otras peticiones (POST, etc.): intentar red, fallar silenciosamente offline
+  // Peticiones de escritura (POST/PUT/DELETE) sin conexión
   event.respondWith(
-    fetch(request).catch(() => {
-      return new Response(JSON.stringify({ error: 'offline', queued: true }), {
+    fetch(request).catch(() =>
+      new Response(JSON.stringify({ error: 'offline', queued: true }), {
         status: 202,
         headers: { 'Content-Type': 'application/json' }
-      });
-    })
+      })
+    )
   );
 });
 
-// Sincronización en segundo plano (Background Sync) para operaciones pendientes
+// Background Sync con transacciones nativas de IndexedDB
 self.addEventListener('sync', (event) => {
   if (event.tag === 'sync-transactions') {
     event.waitUntil(flushPendingSync());
@@ -125,17 +114,19 @@ self.addEventListener('sync', (event) => {
 async function flushPendingSync() {
   try {
     const db = await openDB();
-    const pending = await db.getAll('pending-sync');
+    const pending = await getAllFromStore(db, 'pending-sync');
     for (const item of pending) {
-      await fetch(item.url, {
+      const res = await fetch(item.url, {
         method: item.method,
         headers: { 'Content-Type': 'application/json' },
         body: item.body
       });
-      await db.delete('pending-sync', item.id);
+      if (res.ok) {
+        await deleteFromStore(db, 'pending-sync', item.id);
+      }
     }
   } catch (err) {
-    console.error('Background sync falló:', err);
+    console.error('[SW] Background sync fallo:', err);
   }
 }
 
@@ -149,6 +140,24 @@ function openDB() {
       }
     };
     req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function getAllFromStore(db, storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readonly');
+    const req = tx.objectStore(storeName).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function deleteFromStore(db, storeName, id) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    const req = tx.objectStore(storeName).delete(id);
+    req.onsuccess = () => resolve();
     req.onerror = () => reject(req.error);
   });
 }
