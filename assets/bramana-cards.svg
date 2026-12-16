@@ -1,0 +1,97 @@
+<svg width="100%" height="250" viewBox="0 0 1200 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg1" x1="0" y1="0" x2="340" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E163B" />
+      <stop offset="100%" stop-color="#0F0B20" />
+    </linearGradient>
+    <linearGradient id="cardBg2" x1="0" y1="0" x2="340" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14233C" />
+      <stop offset="100%" stop-color="#0B1222" />
+    </linearGradient>
+    <linearGradient id="cardBg3" x1="0" y1="0" x2="340" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#291536" />
+      <stop offset="100%" stop-color="#130A1C" />
+    </linearGradient>
+    <linearGradient id="neonBorderPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C084FC" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="neonBorderCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="neonBorderPink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .card-1 { opacity: 0; animation: cardSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards, floatCard 4s ease-in-out 1s infinite; }
+    .card-2 { opacity: 0; animation: cardSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards, floatCard 4s ease-in-out 1.4s infinite; }
+    .card-3 { opacity: 0; animation: cardSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards, floatCard 4s ease-in-out 1.8s infinite; }
+
+    .neon-trace {
+      stroke-dasharray: 1060;
+      stroke-dashoffset: 1060;
+      animation: traceBorder 2.4s ease-out 0.3s forwards;
+    }
+
+    .scan-bar {
+      animation: scanPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes cardSlide {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes traceBorder {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes scanPulse {
+      0% { opacity: 0.35; }
+      100% { opacity: 1; }
+    }
+  </style>
+
+  
+  <g class="card-1" transform="translate(40, 25)">
+    <rect width="340" height="195" rx="16" fill="url(#cardBg1)" />
+    <rect class="neon-trace" x="1.5" y="1.5" width="337" height="192" rx="15" stroke="url(#neonBorderPurple)" stroke-width="2.5" />
+    <rect x="26" y="28" width="42" height="30" rx="6" fill="#A78BFA" fill-opacity="0.25" stroke="#C084FC" stroke-width="1.5" />
+    <text x="245" y="45" fill="#C084FC" font-family="monospace" font-size="13" font-weight="bold">CREDITO</text>
+    <text x="26" y="108" fill="#F8FAFC" font-family="monospace" font-size="19" letter-spacing="3">4532 •••• •••• 8841</text>
+    <text x="26" y="145" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">LIMITE DISPONIBLE</text>
+    <text x="26" y="168" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="20" font-weight="bold">$18,450.00</text>
+    <text x="255" y="168" fill="#E2E8F0" font-family="monospace" font-size="13">EXP 09/29</text>
+  </g>
+
+  
+  <g class="card-2" transform="translate(430, 25)">
+    <rect width="340" height="195" rx="16" fill="url(#cardBg2)" />
+    <rect class="neon-trace" x="1.5" y="1.5" width="337" height="192" rx="15" stroke="url(#neonBorderCyan)" stroke-width="2.5" />
+    <rect x="26" y="28" width="42" height="30" rx="6" fill="#38BDF8" fill-opacity="0.2" stroke="#38BDF8" stroke-width="1.5" />
+    <text x="252" y="45" fill="#34D399" font-family="monospace" font-size="13" font-weight="bold">DEBITO</text>
+    <text x="26" y="108" fill="#F8FAFC" font-family="monospace" font-size="19" letter-spacing="3">5204 •••• •••• 3109</text>
+    <text x="26" y="145" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">SALDO ACTUAL</text>
+    <text x="26" y="168" fill="#34D399" font-family="system-ui, sans-serif" font-size="20" font-weight="bold">$9,240.50</text>
+    <text x="255" y="168" fill="#E2E8F0" font-family="monospace" font-size="13">CVV •••</text>
+  </g>
+
+  
+  <g class="card-3" transform="translate(820, 25)">
+    <rect width="340" height="195" rx="16" fill="url(#cardBg3)" />
+    <rect class="neon-trace" x="1.5" y="1.5" width="337" height="192" rx="15" stroke="url(#neonBorderPink)" stroke-width="2.5" />
+    <circle class="scan-bar" cx="46" cy="43" r="14" fill="#F43F5E" fill-opacity="0.25" stroke="#F43F5E" stroke-width="2" />
+    <text x="242" y="45" fill="#F43F5E" font-family="monospace" font-size="13" font-weight="bold">EFECTIVO</text>
+    <text x="26" y="108" fill="#F8FAFC" font-family="monospace" font-size="18" letter-spacing="2">BOVEDA LOCAL // PIN</text>
+    <text x="26" y="145" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">FONDO DE RESERVA</text>
+    <text x="26" y="168" fill="#F472B6" font-family="system-ui, sans-serif" font-size="20" font-weight="bold">$4,800.00</text>
+    <text x="245" y="168" fill="#E2E8F0" font-family="monospace" font-size="13">ACTIVO</text>
+  </g>
+</svg>

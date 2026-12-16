@@ -1,0 +1,105 @@
+<svg width="100%" height="290" viewBox="0 0 1200 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="panelBg" x1="0" y1="0" x2="1200" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#120E24" />
+      <stop offset="100%" stop-color="#191332" />
+    </linearGradient>
+    <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .donut-seg-1 {
+      stroke-dasharray: 220 440;
+      stroke-dashoffset: 440;
+      animation: fillDonut1 1.4s ease-out 0.2s forwards;
+    }
+    .donut-seg-2 {
+      stroke-dasharray: 130 440;
+      stroke-dashoffset: 440;
+      animation: fillDonut2 1.4s ease-out 0.5s forwards;
+    }
+    .donut-seg-3 {
+      stroke-dasharray: 90 440;
+      stroke-dashoffset: 440;
+      animation: fillDonut3 1.4s ease-out 0.8s forwards;
+    }
+
+    .trend-path {
+      stroke-dasharray: 720;
+      stroke-dashoffset: 720;
+      animation: drawTrend 1.8s ease-out 0.3s forwards;
+    }
+
+    .pulse-node {
+      animation: nodePing 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fillDonut1 { to { stroke-dashoffset: 0; } }
+    @keyframes fillDonut2 { to { stroke-dashoffset: -220; } }
+    @keyframes fillDonut3 { to { stroke-dashoffset: -350; } }
+    @keyframes drawTrend { to { stroke-dashoffset: 0; } }
+    @keyframes nodePing {
+      0% { r: 4; opacity: 0.7; }
+      100% { r: 7; opacity: 1; }
+    }
+  </style>
+
+  <rect width="1200" height="290" rx="16" fill="url(#panelBg)" stroke="#8B5CF6" stroke-opacity="0.3" stroke-width="1.5" />
+
+  
+  <g transform="translate(40, 25)">
+    <rect width="450" height="240" rx="12" fill="#0D0A1A" stroke="#A78BFA" stroke-opacity="0.2" />
+    <text x="24" y="34" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">DISTRIBUCION DE GASTOS</text>
+
+    <g transform="translate(125, 132) rotate(-90)">
+      <circle cx="0" cy="0" r="70" stroke="#1E1B4B" stroke-width="20" fill="none" />
+      <circle class="donut-seg-1" cx="0" cy="0" r="70" stroke="#8B5CF6" stroke-width="20" fill="none" stroke-linecap="round" />
+      <circle class="donut-seg-2" cx="0" cy="0" r="70" stroke="#38BDF8" stroke-width="20" fill="none" stroke-linecap="round" />
+      <circle class="donut-seg-3" cx="0" cy="0" r="70" stroke="#F43F5E" stroke-width="20" fill="none" stroke-linecap="round" />
+    </g>
+
+    <text x="125" y="130" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="18" font-weight="bold">100%</text>
+    <text x="125" y="148" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10">SVG NATIVO</text>
+
+    
+    <g transform="translate(245, 82)" font-family="system-ui, sans-serif" font-size="13">
+      <rect width="12" height="12" rx="3" fill="#8B5CF6" />
+      <text x="22" y="11" fill="#E2E8F0">Vivienda y Servicios (50%)</text>
+
+      <rect y="36" width="12" height="12" rx="3" fill="#38BDF8" />
+      <text x="22" y="47" fill="#E2E8F0">Suscripciones (30%)</text>
+
+      <rect y="72" width="12" height="12" rx="3" fill="#F43F5E" />
+      <text x="22" y="83" fill="#E2E8F0">Ocio y Varios (20%)</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(520, 25)">
+    <rect width="640" height="240" rx="12" fill="#0D0A1A" stroke="#38BDF8" stroke-opacity="0.2" />
+    <text x="24" y="34" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">TENDENCIA DE BALANCE NETO</text>
+    <text x="515" y="34" fill="#34D399" font-family="monospace" font-size="13" font-weight="bold">+24.8% MENSUAL</text>
+
+    
+    <g stroke="#334155" stroke-width="1" stroke-dasharray="4 4">
+      <line x1="30" y1="75" x2="610" y2="75" />
+      <line x1="30" y1="125" x2="610" y2="125" />
+      <line x1="30" y1="175" x2="610" y2="175" />
+    </g>
+
+    
+    <path d="M 40 185 L 145 155 L 250 165 L 355 110 L 460 120 L 590 65 L 590 205 L 40 205 Z" fill="url(#areaFill)" />
+    <path class="trend-path" d="M 40 185 L 145 155 L 250 165 L 355 110 L 460 120 L 590 65" stroke="#38BDF8" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <circle class="pulse-node" cx="40" cy="185" r="5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+    <circle class="pulse-node" cx="145" cy="155" r="5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+    <circle class="pulse-node" cx="250" cy="165" r="5" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1.5" />
+    <circle class="pulse-node" cx="355" cy="110" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5" />
+    <circle class="pulse-node" cx="460" cy="120" r="5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5" />
+    <circle class="pulse-node" cx="590" cy="65" r="6" fill="#34D399" stroke="#FFFFFF" stroke-width="2" />
+  </g>
+</svg>

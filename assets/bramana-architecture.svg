@@ -1,0 +1,47 @@
+<svg width="100%" height="210" viewBox="0 0 1200 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .data-stream {
+      stroke-dasharray: 14 10;
+      animation: streamFlow 1.2s linear infinite;
+    }
+    @keyframes streamFlow {
+      to { stroke-dashoffset: -48; }
+    }
+  </style>
+
+  <rect width="1200" height="210" rx="16" fill="#0F0B20" stroke="#8B5CF6" stroke-opacity="0.3" stroke-width="1.5" />
+
+  
+  <line class="data-stream" x1="270" y1="105" x2="430" y2="105" stroke="#8B5CF6" stroke-width="3" />
+  <line class="data-stream" x1="710" y1="105" x2="870" y2="65" stroke="#38BDF8" stroke-width="3" />
+  <line class="data-stream" x1="710" y1="105" x2="870" y2="145" stroke="#34D399" stroke-width="3" />
+
+  
+  <g transform="translate(50, 55)">
+    <rect width="220" height="100" rx="12" fill="#1A1333" stroke="#C084FC" stroke-width="2" />
+    <text x="110" y="45" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="15" font-weight="bold">INTERFAZ PWA</text>
+    <text x="110" y="68" text-anchor="middle" fill="#A78BFA" font-family="monospace" font-size="12">JS ES6+ / CSS3 / SVG</text>
+  </g>
+
+  
+  <g transform="translate(430, 45)">
+    <rect width="280" height="120" rx="14" fill="#1E173D" stroke="#38BDF8" stroke-width="2.5" />
+    <text x="140" y="52" text-anchor="middle" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="16" font-weight="bold">MOTOR BRAMANA</text>
+    <text x="140" y="76" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="12">Service Worker + PIN Guard</text>
+    <text x="140" y="96" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="11">Serializador CSV / JSON</text>
+  </g>
+
+  
+  <g transform="translate(870, 25)">
+    <rect width="280" height="72" rx="12" fill="#151E33" stroke="#38BDF8" stroke-width="1.8" />
+    <text x="140" y="33" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">FIREBASE AUTH &amp; SYNC</text>
+    <text x="140" y="53" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11">Identidad y Respaldo</text>
+  </g>
+
+  
+  <g transform="translate(870, 113)">
+    <rect width="280" height="72" rx="12" fill="#132629" stroke="#34D399" stroke-width="1.8" />
+    <text x="140" y="33" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="14" font-weight="bold">TAURI / RUST RUNTIME</text>
+    <text x="140" y="53" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="11">Compilacion Windows y Android</text>
+  </g>
+</svg>
