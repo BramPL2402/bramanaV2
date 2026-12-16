@@ -1,0 +1,19 @@
+{
+  "name": "bramana",
+  "version": "1.0.0",
+  "description": "PWA de gestión financiera personal — Dark Purple, Michi avatar, sin dependencias pesadas",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "tauri:icon": "node src-tauri/generate-icons.mjs",
+    "icons": "node src-tauri/generate-icons.mjs"
+  },
+  "keywords": ["pwa", "finanzas", "vanilla-js", "firebase", "dark-mode", "tauri"],
+  "author": "Bramana Team",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "sharp": "^0.33.0"
+  }
+}

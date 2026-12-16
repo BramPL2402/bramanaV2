@@ -1,0 +1,162 @@
+/* ============================================================
+   BRAMANA — Animaciones y micro-interacciones premium
+   ============================================================ */
+
+/* ── Entrada de vistas ── */
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.view-enter {
+  animation: viewFadeIn var(--transition-base) ease-out;
+}
+
+/* ── Escalonado de elementos (stagger) ── */
+.stagger-1 { animation-delay: 60ms; }
+.stagger-2 { animation-delay: 120ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 240ms; }
+
+/* ── Trazado SVG (stroke-dashoffset) ── */
+.svg-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: svgDraw 1.2s ease-out forwards;
+}
+@keyframes svgDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Respiración Michi (idle) ── */
+@keyframes michi-breathe {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(124,58,237,0)); }
+  50% { transform: scale(1.035); filter: drop-shadow(0 0 10px rgba(124,58,237,0.25)); }
+}
+.michi-idle {
+  animation: michi-breathe 4.5s ease-in-out infinite;
+}
+
+/── Michi tracking suave ──/
+@keyframes michi-look {
+  from { transform: translate(0, 0); }
+  to { transform: translate(var(--tx), var(--ty)); }
+}
+
+/ ── Celebración Michi ── */
+@keyframes michi-jump {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-14px) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+  75% { transform: translateY(-12px) rotate(-1deg); }
+}
+.michi-celebrate {
+  animation: michi-jump 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes michi-shine {
+  0% { transform: translateX(-120%) rotate(45deg); opacity: 0; }
+  40% { opacity: 0.9; }
+  100% { transform: translateX(120%) rotate(45deg); opacity: 0; }
+}
+.michi-shine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  animation: michi-shine 1.8s infinite;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/ ── Alerta / sacudida ── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+.michi-alert {
+  animation: shake 0.55s cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes alert-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6); }
+  50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+}
+.alert-pulse {
+  animation: alert-pulse 2s infinite;
+}
+
+/ ── Botón / tarjeta activo visual ── */
+.tap-active:active {
+  transform: scale(0.96);
+}
+
+/ ── Contador animado ── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.count-anim {
+  animation: countUp var(--transition-base) ease-out;
+}
+
+/ ── FAB pulsante sutil ── */
+@keyframes fab-pulse {
+  0%, 100% { box-shadow: var(--glow-accent); transform: scale(1); }
+  50% { box-shadow: var(--glow-accent-hover); transform: scale(1.04); }
+}
+.fab-pulse {
+  animation: fab-pulse 3s ease-in-out infinite;
+}
+
+/ ── Skeleton ── */
+@keyframes skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/ ── Entrada de listas (stagger) ── */
+.list-enter {
+  animation: listSlideIn var(--transition-base) ease-out forwards;
+  opacity: 0;
+}
+@keyframes listSlideIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/ ── Tarjeta fluye ── */
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.card-float {
+  animation: cardFloat 5s ease-in-out infinite;
+}
+
+/ ── Banner salud pulso ── */
+@keyframes banner-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 0 20px 4px rgba(16, 185, 129, 0.2); }
+}
+.banner-glow {
+  animation: banner-glow 3s ease-in-out infinite;
+}
+
+/ ── Fade in/out para overlays ── */
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.overlay-in {
+  animation: overlayFadeIn var(--transition-fast) ease-out;
+}
+.overlay-out {
+  animation: overlayFadeOut var(--transition-fast) ease-in;
+}

@@ -1,0 +1,54 @@
+# ── Dependencias ──
+node_modules/
+src-tauri/target/
+
+# ── Build outputs ──
+dist/
+build/
+*.msi
+*.exe
+*.apk
+*.aab
+
+# ── Entorno / secretos ──
+.env
+.env.local
+.env.*.local
+firebase-config.js
+
+# ── IDE / Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Sistema ──
+.DS_Store
+Thumbs.db
+
+# ── Logs ──
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Cache ──
+.cache/
+.eslintcache
+.stylelintcache
+
+# ── Tauri específico ──
+src-tauri/target/
+src-tauri/gen/
+**/*.rs.bk
+
+# ── Archivos temporales ──
+*.tmp
+*.temp
+check.ps1
+check-syntax.mjs
+
+# ── OS ──
+ehthumbs.db
+Desktop.ini

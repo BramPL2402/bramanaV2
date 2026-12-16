@@ -1,0 +1,41 @@
+[package]
+name = "bramana"
+version = "1.0.0"
+description = "Bramana - Gestión financiera personal PWA"
+edition = "2021"
+authors = ["Bramana Team"]
+license = "MIT"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [
+  "fs-all",
+  "store",
+  "os",
+  "sql",
+  "dialog",
+  "notification",
+  "shell-open",
+  "clipboard-manager",
+  "global-shortcut",
+  "positioner",
+  "process"
+] }
+tauri-plugin-fs = "2"
+tauri-plugin-store = "2"
+tauri-plugin-sql = { version = "2", features = ["sqlite"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-shell = { version = "2", features = ["open"] }
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-positioner = "2"
+tauri-plugin-process = "2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json"] }
+base64 = "0.22"
+dirs = "5.0"

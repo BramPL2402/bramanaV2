@@ -1,0 +1,233 @@
+/* ============================================================
+   BRAMANA — Design Tokens / variables.css
+   Dark Purple premium, glassmorphism, glow, tipografía.
+   ============================================================ */
+
+:root {
+  /* ── Canvas / fondo base ── */
+  --color-canvas: #0D0A14;
+  --color-canvas-inverse: #FFFFFF;
+
+  /* ── Superficies y tarjetas ── */
+  --color-surface: #161224;
+  --color-surface-hover: #1E1830;
+  --color-surface-glass: rgba(22, 18, 36, 0.72);
+  --color-border: #251F38;
+  --color-border-focus: #7C3AED;
+  --color-border-focus-glow: rgba(124, 58, 237, 0.35);
+  --color-input-bg: #120E1D;
+  --color-input-border: #2A243E;
+
+  /* ── Color acento principal (violeta eléctrico) ── */
+  --color-accent: #7C3AED;
+  --color-accent-hover: #8B5CF6;
+  --color-accent-glow: rgba(124, 58, 237, 0.45);
+  --color-accent-glow-strong: rgba(139, 92, 246, 0.6);
+  --color-accent-gradient: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+
+  /* ── Texto ── */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #8E88A8;
+  --color-text-muted: #5B5470;
+  --color-text-on-accent: #FFFFFF;
+
+  /* ── Colores semánticos con contenedores translúcidos ── */
+  --color-success: #10B981;
+  --color-success-bg: #06281E;
+  --color-success-text: #D1FAE5;
+  --color-success-glow: rgba(16, 185, 129, 0.35);
+
+  --color-danger: #F43F5E;
+  --color-danger-bg: #2B121B;
+  --color-danger-text: #FEE4E6;
+  --color-danger-glow: rgba(244, 63, 94, 0.35);
+
+  --color-warning: #F59E0B;
+  --color-warning-bg: #291E12;
+  --color-warning-text: #FEF3C7;
+  --color-warning-glow: rgba(245, 158, 11, 0.35);
+
+  /* ── Radios ── */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* ── Sombras y resplandor (glow) ── */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.7);
+  --glow-accent: 0 0 14px var(--color-accent-glow);
+  --glow-accent-hover: 0 0 26px var(--color-accent-glow-strong);
+  --glow-success: 0 0 14px var(--color-success-glow);
+  --glow-danger: 0 0 14px var(--color-danger-glow);
+  --glow-warning: 0 0 14px var(--color-warning-glow);
+
+  /* ── Espaciado (escala 4px) ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Tipografía ── */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ── Transiciones y animaciones ── */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-spring: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ── Z-index ── */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-fixed: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+  --z-keypad: 60;
+
+  /* ── Breakpoints ── */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+
+  /* ── Layout ── */
+  --sidebar-width: 64px;
+  --sidebar-width-expanded: 240px;
+  --bottom-nav-height: 76px;
+  --fab-size: 56px;
+  --header-height: 56px;
+}
+
+/* ── Modo claro opcional ── */
+[data-theme="light"] {
+  --color-canvas: #F8F5FD;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F3F0F8;
+  --color-surface-glass: rgba(255, 255, 255, 0.85);
+  --color-border: #E5DEFF;
+  --color-text-primary: #1A1233;
+  --color-text-secondary: #6B6585;
+  --color-text-muted: #8E88A8;
+  --color-input-bg: #FFFFFF;
+  --color-input-border: #D8D0EC;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.03);
+}
+
+/* ── Utilidad: cifras monetarias con alineación tabular ── */
+.money {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  font-family: var(--font-mono);
+}
+
+/* ── Modo discreto: ofuscar saldos ── */
+[data-discreet="true"] .money,
+[data-discreet="true"] .discreet-hide {
+  visibility: hidden;
+}
+[data-discreet="true"] .money::before {
+  content: "••••••";
+  visibility: visible;
+  color: var(--color-text-muted);
+}
+
+/* ── Skeleton loader ── */
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--color-surface) 0%,
+    var(--color-surface-hover) 50%,
+    var(--color-surface) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+@keyframes skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Botón primario con glow ── */
+.btn-primary {
+  background: var(--color-accent-gradient);
+  box-shadow: var(--glow-accent);
+  transition: all var(--transition-fast);
+  color: var(--color-text-on-accent);
+}
+.btn-primary:hover {
+  box-shadow: var(--glow-accent-hover);
+  transform: translateY(-1px);
+}
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--glow-accent-hover);
+}
+.btn-primary:active {
+  transform: scale(0.95);
+}
+
+/* ── Indicador de navegación activo ── */
+.nav-active,
+.bottom-item.active {
+  background: var(--color-accent);
+  box-shadow: var(--glow-accent);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-on-accent);
+}
+
+/* ── Reducción de movimiento ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scrollbar personalizada ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
